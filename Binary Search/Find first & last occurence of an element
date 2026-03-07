@@ -1,0 +1,70 @@
+// We will refactor it later by writing two functions.
+class Solution {
+public:
+    vector<int> searchRange(vector<int>& nums, int target) {
+
+        int n = nums.size();
+        
+        int first = -1;
+        int last = -1;
+
+        vector<int>ans;
+
+        // Step- 1 : Calculate first index of the target.
+        // Step - 2 : Calculate last index of the target.
+        // Return first and last after storing in vector.
+        
+        // We are calculating first occurence of the target
+        int start = 0;
+        int end = n-1;
+        while(start <=end)
+        {
+            int mid = start + (end-start)/2;
+
+            if(nums[mid] == target)
+            {
+                 first = mid;
+                 end = mid - 1;
+            }
+            else if(nums[mid]>target)
+            {
+              end = mid - 1;
+
+            }
+            else
+            {
+                start = mid + 1; 
+            }
+        }
+        // You will have your first occurence stored in variable first.
+
+        // We are calculating last occurence of the target
+        start = 0;
+        end = n-1;
+        while(start <=end)
+        {
+            int mid = start + (end-start)/2;
+
+            if(nums[mid] == target)
+            {
+                 last = mid;
+                 start = mid + 1;
+            }
+            else if(nums[mid]>target)
+            {
+              end = mid - 1;
+
+            }
+            else
+            {
+                start = mid + 1; 
+            }
+        }
+        // You will have your last occurence stored in variable last.
+
+        ans.push_back(first);
+        ans.push_back(last);
+        return ans;
+        
+    }
+};
